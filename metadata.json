@@ -1,0 +1,8 @@
+{
+  "name": "Remix sales CRM",
+  "description": "A modern Real Estate Sales CRM for lead management, campaign tracking, inventory management, and bookings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

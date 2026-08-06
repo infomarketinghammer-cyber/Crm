@@ -1,0 +1,88 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Base style resets and scrollbars */
+body {
+  font-family: var(--font-sans);
+  background-color: #f4f6f9;
+  color: #1f2937;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom scrollbars for side rails and grids */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(30, 58, 95, 0.2);
+  border-radius: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 58, 95, 0.4);
+}
+
+/* @media print custom rules for clean paper document layout */
+@media print {
+  body, html {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10pt !important;
+  }
+
+  /* Hide navigation controls, actions, guidelines, widgets and print floaters */
+  aside,
+  header,
+  button,
+  nav,
+  .no-print,
+  #print-exclude,
+  .progress-wizard,
+  .bg-emerald-50 {
+    display: none !important;
+  }
+
+  /* Remove outer margins, shadows, and reset flex/grid constraints to fit A4 page */
+  div.flex.h-screen,
+  div.flex-1,
+  main,
+  div.max-w-7xl,
+  .max-w-7xl {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* Print cost sheet canvas exclusively with full width bounds */
+  #quotation-print-canvas {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+}
